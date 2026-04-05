@@ -14,7 +14,7 @@
           <p class="eyebrow">Conversor simple</p>
           <h1 id="app-title">Convertidor de monedas</h1>
           <p class="subtitle">
-            Elegí tres monedas distintas y convertí entre ellas al instante.
+            Elegí tres monedas distintas y convertí entre ellas con cotización actual.
           </p>
           <p id="rates-status" class="rates-status">Cargando cotizaciones actuales...</p>
         </header>
@@ -22,7 +22,10 @@
         <form class="converter-form" autocomplete="off">
           <div class="field">
             <div class="field-head">
-              <label class="field-title" for="local-currency">Moneda local</label>
+              <div class="field-heading">
+                <span id="local-flag" class="currency-flag" aria-hidden="true">🇬🇹</span>
+                <label class="field-title" for="local-currency">Moneda local</label>
+              </div>
               <select id="local-select" class="currency-select" aria-label="Moneda local"></select>
             </div>
             <input id="local-currency" name="localCurrency" type="text" inputmode="decimal" placeholder="0.00" />
@@ -30,7 +33,10 @@
 
           <div class="field">
             <div class="field-head">
-              <label class="field-title" for="usd-currency">Moneda universal</label>
+              <div class="field-heading">
+                <span id="universal-flag" class="currency-flag" aria-hidden="true">🇺🇸</span>
+                <label class="field-title" for="usd-currency">Moneda universal</label>
+              </div>
               <select id="universal-select" class="currency-select" aria-label="Moneda universal"></select>
             </div>
             <input id="usd-currency" name="usdCurrency" type="text" inputmode="decimal" placeholder="0.00" />
@@ -38,7 +44,10 @@
 
           <div class="field">
             <div class="field-head">
-              <label class="field-title" for="cop-currency">Tercera moneda</label>
+              <div class="field-heading">
+                <span id="third-flag" class="currency-flag" aria-hidden="true">🇨🇴</span>
+                <label class="field-title" for="cop-currency">Tercera moneda</label>
+              </div>
               <select id="third-select" class="currency-select" aria-label="Tercera moneda"></select>
             </div>
             <input id="cop-currency" name="copCurrency" type="text" inputmode="decimal" placeholder="0.00" />

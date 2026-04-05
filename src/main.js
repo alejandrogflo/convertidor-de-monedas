@@ -2,32 +2,35 @@ const currencySlots = {
   local: {
     input: document.querySelector('#local-currency'),
     select: document.querySelector('#local-select'),
+    flag: document.querySelector('#local-flag'),
   },
   universal: {
     input: document.querySelector('#usd-currency'),
     select: document.querySelector('#universal-select'),
+    flag: document.querySelector('#universal-flag'),
   },
   third: {
     input: document.querySelector('#cop-currency'),
     select: document.querySelector('#third-select'),
+    flag: document.querySelector('#third-flag'),
   },
 }
 
 const ratesStatus = document.querySelector('#rates-status')
 
 const currencyCatalog = [
-  { code: 'GTQ', name: 'Quetzal guatemalteco' },
-  { code: 'USD', name: 'Dólar estadounidense' },
-  { code: 'EUR', name: 'Euro' },
-  { code: 'GBP', name: 'Libra esterlina' },
-  { code: 'MXN', name: 'Peso mexicano' },
-  { code: 'COP', name: 'Peso colombiano' },
-  { code: 'ARS', name: 'Peso argentino' },
-  { code: 'BRL', name: 'Real brasileño' },
-  { code: 'CLP', name: 'Peso chileno' },
-  { code: 'PEN', name: 'Sol peruano' },
-  { code: 'CAD', name: 'Dólar canadiense' },
-  { code: 'JPY', name: 'Yen japonés' },
+  { code: 'GTQ', name: 'Quetzal guatemalteco', flag: '🇬🇹' },
+  { code: 'USD', name: 'Dólar estadounidense', flag: '🇺🇸' },
+  { code: 'EUR', name: 'Euro', flag: '🇪🇺' },
+  { code: 'GBP', name: 'Libra esterlina', flag: '🇬🇧' },
+  { code: 'MXN', name: 'Peso mexicano', flag: '🇲🇽' },
+  { code: 'COP', name: 'Peso colombiano', flag: '🇨🇴' },
+  { code: 'ARS', name: 'Peso argentino', flag: '🇦🇷' },
+  { code: 'BRL', name: 'Real brasileño', flag: '🇧🇷' },
+  { code: 'CLP', name: 'Peso chileno', flag: '🇨🇱' },
+  { code: 'PEN', name: 'Sol peruano', flag: '🇵🇪' },
+  { code: 'CAD', name: 'Dólar canadiense', flag: '🇨🇦' },
+  { code: 'JPY', name: 'Yen japonés', flag: '🇯🇵' },
 ]
 
 const fallbackRates = {
@@ -44,6 +47,8 @@ const fallbackRates = {
   CAD: 1.37,
   JPY: 155,
 }
+
+const currencyByCode = Object.fromEntries(currencyCatalog.map((currency) => [currency.code, currency]))
 
 const state = {
   currencies: {
@@ -98,6 +103,8 @@ const formatDisplayNumber = (value) => {
 }
 
 const getRate = (code) => state.rates[code] ?? fallbackRates[code] ?? 1
+
+const getCurrency = (code) => currencyByCode[code] ?? { flag: '🏳️', name: code, code }
 
 const setStatus = (message, tone = 'neutral') => {
   if (!ratesStatus) {
@@ -196,9 +203,21 @@ const syncCurrencySelects = () => {
   })
 }
 
+const syncCurrencyFlags = () => {
+  Object.entries(currencySlots).forEach(([slotKey, slot]) => {
+    const currency = getCurrency(state.currencies[slotKey])
+
+    if (slot.flag) {
+      slot.flag.textContent = currency.flag
+      slot.flag.title = `${currency.name} (${currency.code})`
+    }
+  })
+}
+
 const updateCurrencySelection = (slotKey, nextCode) => {
   state.currencies[slotKey] = nextCode
   syncCurrencySelects()
+  syncCurrencyFlags()
 
   if (Number.isFinite(state.lastSourceValue)) {
     renderConversion(state.lastEditedSlot, state.lastSourceValue)
@@ -233,6 +252,7 @@ Object.entries(currencySlots).forEach(([slotKey, slot]) => {
 })
 
 syncCurrencySelects()
+syncCurrencyFlags()
 
 const refreshRatesFromApi = async () => {
   setStatus('Cargando cotizaciones actuales...', 'neutral')
