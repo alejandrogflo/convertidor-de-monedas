@@ -1,0 +1,8 @@
+{
+  "name": "convertidor-monedas-nuevo",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "start": "python3 -m http.server 4173"
+  }
+}
